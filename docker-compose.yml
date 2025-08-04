@@ -9,7 +9,7 @@ services:
     restart: unless-stopped
     environment:
       - NODE_ENV=production
-      - GEMINI_API_KEY=${GEMINI_API_KEY:-AIzaSyC0MdgM40z_WUtT75DXtsQLCiAuo1TfOwk}
+      - GEMINI_API_KEY=AIzaSyC0MdgM40z_WUtT75DXtsQLCiAuo1TfOwk
       - MCP_LOG_LEVEL=${MCP_LOG_LEVEL:-info}
       - MCP_CACHE_TTL=${MCP_CACHE_TTL:-3600000}
       - ENABLE_DOCS_CACHE=${ENABLE_DOCS_CACHE:-true}
