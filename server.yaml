@@ -1,0 +1,50 @@
+name: mcp-ui-expo-tamagui
+image: mcp/mcp-ui-expo-tamagui
+type: server
+meta:
+  category: development
+  tags:
+    - ui
+    - react-native
+    - expo
+    - tamagui
+    - ai
+    - components
+    - mobile
+    - frontend
+about:
+  title: MCP UI Expo Tamagui Server
+  description: AI-powered UI component generator for Expo and Tamagui applications using Google Gemini AI. Automatically generates React Native components, searches documentation, optimizes code, and creates theme configurations through natural language descriptions.
+  icon: https://github.com/yourusername/mcp-ui-expo-tamagui/raw/main/assets/icon.png
+source:
+  project: https://github.com/yourusername/mcp-ui-expo-tamagui
+config:
+  description: Configure AI-powered UI component generation with Google Gemini API
+  secrets:
+    - name: mcp-ui-expo-tamagui.gemini_api_key
+      env: GEMINI_API_KEY
+      example: AIzaSyC0MdgM40z_WUtT75DXtsQLCiAuo1TfOwk
+  env:
+    - name: NODE_ENV
+      example: production
+      value: production
+    - name: MCP_LOG_LEVEL
+      example: info
+      value: info
+    - name: MCP_CACHE_TTL
+      example: 3600000
+      value: 3600000
+    - name: ENABLE_DOCS_CACHE
+      example: "true"
+      value: "true"
+    - name: MAX_SEARCH_RESULTS
+      example: "10"
+      value: "10"
+  parameters:
+    type: object
+    properties:
+      gemini_api_key:
+        type: string
+        description: Google Gemini AI API key for component generation
+    required:
+      - gemini_api_key

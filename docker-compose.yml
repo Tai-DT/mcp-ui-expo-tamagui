@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  mcp-ui-expo-tamagui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mcp-ui-expo-tamagui-server
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-AIzaSyC0MdgM40z_WUtT75DXtsQLCiAuo1TfOwk}
+      - MCP_LOG_LEVEL=${MCP_LOG_LEVEL:-info}
+      - MCP_CACHE_TTL=${MCP_CACHE_TTL:-3600000}
+      - ENABLE_DOCS_CACHE=${ENABLE_DOCS_CACHE:-true}
+      - MAX_SEARCH_RESULTS=${MAX_SEARCH_RESULTS:-10}
+    volumes:
+      # Mount socket if using stdio transport
+      - /tmp/mcp-ui-expo-tamagui.sock:/tmp/mcp-ui-expo-tamagui.sock
+    ports:
+      # Expose port if using HTTP transport
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "console.log('MCP Server is healthy')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - mcp-network
+
+networks:
+  mcp-network:
+    driver: bridge
+
+# Optional: Add a volume for persistent cache
+volumes:
+  mcp-cache:
+    driver: local

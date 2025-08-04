@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mcp-ui-expo-tamagui": {
+      "command": "node",
+      "args": ["/Users/macbook/Desktop/Code/mcp-ui-expo-tamagui/build/index.js"],
+      "env": {
+        "GEMINI_API_KEY": "AIzaSyC0MdgM40z_WUtT75DXtsQLCiAuo1TfOwk"
+      }
+    }
+  }
+}
