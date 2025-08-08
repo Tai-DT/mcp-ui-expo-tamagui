@@ -8,8 +8,8 @@ WORKDIR /app
 COPY package*.json ./
 COPY tsconfig.json ./
 
-# Install dependencies
-RUN npm ci --only=production
+# Install dependencies (include devDependencies for build tools like TypeScript)
+RUN npm ci
 
 # Copy source code
 COPY src/ ./src/
