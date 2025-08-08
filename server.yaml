@@ -15,9 +15,9 @@ meta:
 about:
   title: MCP UI Expo Tamagui Server
   description: AI-powered UI component generator for Expo and Tamagui applications using Google Gemini AI. Automatically generates React Native components, searches documentation, optimizes code, and creates theme configurations through natural language descriptions.
-  icon: https://github.com/yourusername/mcp-ui-expo-tamagui/raw/main/assets/icon.png
+  icon: https://github.com/Tai-DT/mcp-ui-expo-tamagui/raw/main/assets/icon.png
 source:
-  project: https://github.com/yourusername/mcp-ui-expo-tamagui
+  project: https://github.com/Tai-DT/mcp-ui-expo-tamagui
 config:
   description: Configure AI-powered UI component generation with Google Gemini API
   secrets:
